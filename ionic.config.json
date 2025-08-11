@@ -1,0 +1,7 @@
+{
+  "name": "xash-pos",
+  "integrations": {
+    "capacitor": {}
+  },
+  "type": "vue-vite"
+}
