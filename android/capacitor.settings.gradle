@@ -26,5 +26,5 @@ project(':capacitor-preferences').projectDir = new File('../node_modules/@capaci
 include ':capacitor-status-bar'
 project(':capacitor-status-bar').projectDir = new File('../node_modules/@capacitor/status-bar/android')
 
-include ':kduma-autoid-capacitor-sunmi-printer'
-project(':kduma-autoid-capacitor-sunmi-printer').projectDir = new File('../node_modules/@kduma-autoid/capacitor-sunmi-printer/android')
+include ':capacitor-sunmi-printer-v7'
+project(':capacitor-sunmi-printer-v7').projectDir = new File('../node_modules/capacitor-sunmi-printer-v7/android')

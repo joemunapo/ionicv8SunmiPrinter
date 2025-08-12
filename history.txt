@@ -1,0 +1,155 @@
+ 3973  ionic start xash-pos blank --type vue --capacitor
+ 3974  npm i @capacitor/preferences @capacitor/camera
+ 3975  ionic serve
+ 3976  npm i ionicons@latest
+ 3977  ionic build
+ 3978  npx cap add android
+ 3979  npm install @capacitor/android
+ 3980  npx cap add android
+ 3981  npx cap sync
+ 3982  npx cap run android
+ 3983  npx cap run android\
+ 3984  npx cap run android
+ 3985  adb devices -l
+ 3986  npx cap run android
+ 3987  chmod +x deploy.sh
+ 3988  npx cap run android
+ 3989  sudo apt-get update\nsudo apt-get install -y openjdk-21-jdk\n
+ 3990  echo $JAVA_HOME
+ 3991  javac -version
+ 3992  npx cap run android
+ 3993  sudo update-alternatives --config java
+ 3994  npx cap run android
+ 3995  exit
+ 3996  javac -version
+ 3997  exit
+ 3998  javac -version
+ 3999  sudo update-alternatives --config javac
+ 4000  2
+ 4001  java -version
+ 4002  javac -version\n
+ 4003  sudo update-alternatives --config javac
+ 4004  sudo update-alternatives --config java
+ 4005  java -version\njavac -version
+ 4006  which java
+ 4007  which javac
+ 4008  readlink -f $(which java)
+ 4009  readlink -f $(which javac)
+ 4010  echo $JAVA_HOME
+ 4011  type -a java
+ 4012  export JAVA_HOME=/usr/lib/jvm/java-21-openjdk-amd64\nexport PATH=$JAVA_HOME/bin:$PATH\nhash -r            # refresh zsh/bash command hash\njava -version\njavac -version     # both should show 21.x
+ 4013  npx cap run android
+ 4014  touch README.md
+ 4015  npm i axios
+ 4016  ionic serve
+ 4017  npm i chart.js vue-chartjs\n
+ 4018  ionic serve
+ 4019  npm i @capacitor/app @capacitor/device @capacitor/network
+ 4020  npm i cordova-plugin-sunmi-inner-printer
+ 4021  npx cap sync android
+ 4022  ionic serve
+ 4023  npx cap run android
+ 4024  npm remove cordova-plugin-sunmi-inner-printer\nnpx cap sync android
+ 4025  npm i cordova-plugin-sunmi-inner-printer
+ 4026  npx cap sync android
+ 4027  npx cap sync android\ncd android\n./gradlew clean\n./gradlew assembleDebug
+ 4028  sed -i 's/com\.sunmi:sunmiui:latest\.release/com.sunmi:printerlibrary:1.0.24/' \\nnode_modules/cordova-plugin-sunmi-inner-printer/plugin.xml
+ 4029  rm -rf android/capacitor-cordova-android-plugins\nnpx cap sync android
+ 4030  npx cap sync android\ncd android\n./gradlew clean\n./gradlew assembleDebug
+ 4031  sed -i 's|<receiver |<receiver android:exported="true" |' node_modules/cordova-plugin-sunmi-inner-printer/plugin.xml\nsed -i 's|<service |<service android:exported="true" |'  node_modules/cordova-plugin-sunmi-inner-printer/plugin.xml\n
+ 4032  rm -rf android/capacitor-cordova-android-plugins\nnpx cap sync android\n\ncd android\n./gradlew --stop\n./gradlew clean\n./gradlew assembleDebug
+ 4033  cd ..
+ 4034  npm install ./sunmi-printer
+ 4035  npx @capacitor/cli plugin:generate
+ 4036  npm init @capacitor/plugin
+ 4037  npm install ./sunmi
+ 4038  npx cap sync android
+ 4039  npm uninstall cordova-plugin-sunmi-inner-printer
+ 4040  npx cap sync android
+ 4041  npx cap open android
+ 4042  npx cap run android
+ 4043  npm uninstall sunmi
+ 4044  npx cap sync android
+ 4045  npx cap run android
+ 4046  npx cap sync android
+ 4047  npx cap run android
+ 4048  ionic serve
+ 4049  npx cap run android
+ 4050  ionic build
+ 4051  npx cap run android
+ 4052  npm i @kduma-autoid/capacitor-sunmi-printer @capacitor/app @capacitor/device @capacitor/network\n
+ 4053  npm i @kduma-autoid/capacitor-sunmi-printer
+ 4054  npm install @kduma-autoid/capacitor-sunmi-printer
+ 4055  npm install
+ 4056  npx cap add android
+ 4057  npm i @kduma-autoid/capacitor-sunmi-printer --legacy-peer-deps
+ 4058  npx cap sync android
+ 4059  cat README.md
+ 4060  export JAVA_HOME=/usr/lib/jvm/java-21-openjdk-amd64\nexport PATH=$JAVA_HOME/bin:$PATH
+ 4061  npx cap run android
+ 4062  ionic serve
+ 4063  npx cap run android
+ 4064  export JAVA_HOME=/usr/lib/jvm/java-21-openjdk-amd64\nexport PATH=$JAVA_HOME/bin:$PATH
+ 4065  npx cap run android
+ 4066  grep -R "hasPrinter(" -n src
+ 4067  npx cap run android
+ 4068  npx cap sync android
+ 4069  ionic serve
+ 4070  npx cap run android
+ 4072  grep -R "hasPrinter(" -n src\n
+ 4073  grep -R "SunmiPrinter.hasPrinter" -n src
+ 4074  npm uninstall cordova-plugin-sunmi-inner-printer\nnpx cap sync android
+ 4075  npm run build\n
+ 4076  npx cap run android
+ 4077  npm run build
+ 4078  npx cap run android
+ 4079  npm run build\n
+ 4080  npx cap run android
+ 4081  npm run build\n
+ 4082  npx cap run android
+ 4083  npm run build\n
+ 4084  npx cap run android
+ 4085  npm run build\n
+ 4086  npx cap run android
+ 4087  rm -rf android/app/src/main/assets/public\nnpm run build\nnpx cap copy android\n(cd android && ./gradlew clean)
+ 4088  npx cap run android
+ 4089  npm i @kduma-autoid/capacitor-sunmi-printer --legacy-peer-deps\nnpx cap sync android
+ 4090  npm run build\n
+ 4091  npx cap run android
+ 4092  npm run build\n
+ 4093  npx cap run android
+ 4094* adb logcat | grep -i -E "Sunmi|woyou|capacitor|printer"
+ 4095  npx cap run android
+ 4096* clear
+ 4097* adb logcat | grep -i -E "Sunmi|woyou|capacitor|printer"
+ 4098  npm run build\n
+ 4099  npx cap run android
+ 4100* adb logcat | grep -i -E "Sunmi|woyou|capacitor|printer"
+ 4101  history
+ 4102  npm uninstall @kduma-autoid/capacitor-sunmi-printer
+ 4103  npm i cordova-plugin-sunmi-inner-printer
+ 4104  npx cap sync android
+ 4105  npm run build\n
+ 4106  npm i @kduma-autoid/capacitor-sunmi-printer --legacy-peer-deps
+ 4107  npx cap sync android
+ 4108  npm run build\n
+ 4109  npx cap run android
+ 4110  npm uninstall cordova-plugin-sunmi-inner-printer\nnpx cap sync android
+ 4111  npm i @kduma-autoid/capacitor-sunmi-printer --legacy-peer-deps
+ 4112  npx cap sync android
+ 4113  npm run build\n
+ 4114  npx cap run android
+ 4115* adb logcat | grep -i -E "Sunmi|woyou|capacitor|printer"
+ 4116  npm run build\n
+ 4117  npx cap run android
+ 4118  npm run build\n
+ 4119  npx cap run android
+ 4120  npm run build\n
+ 4121  npx cap run android
+ 4122* adb logcat | grep -i -E "Sunmi|woyou|capacitor|printer"
+ 4123  npx cap sync android
+ 4124  npx cap run android
+ 4125  npm run build\n
+ 4126  npx cap run android
+ 4127  npm run build
+ 4128  npx cap run android

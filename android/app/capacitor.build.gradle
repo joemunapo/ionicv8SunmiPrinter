@@ -17,7 +17,7 @@ dependencies {
     implementation project(':capacitor-network')
     implementation project(':capacitor-preferences')
     implementation project(':capacitor-status-bar')
-    implementation project(':kduma-autoid-capacitor-sunmi-printer')
+    implementation project(':capacitor-sunmi-printer-v7')
 
 }
 

@@ -3,8 +3,9 @@
         <ion-split-pane v-if="!onLogin" content-id="main">
             <!-- Side Menu -->
             <ion-menu content-id="main" type="overlay">
-                <ion-header translucent>
-                    <ion-toolbar>
+                <!-- Non-translucent header so it sits below the status bar safely -->
+                <ion-header>
+                    <ion-toolbar class="pink-toolbar">
                         <ion-title>Xash POS</ion-title>
                     </ion-toolbar>
                 </ion-header>
@@ -113,6 +114,15 @@
 
         <!-- Login page (no menu) -->
         <ion-router-outlet v-else id="main" />
+
+        <!-- Double-back to exit toast -->
+        <ion-toast
+            :is-open="backToastOpen"
+            :message="backToastMsg"
+            duration="1200"
+            position="bottom"
+            @didDismiss="backToastOpen = false"
+        />
     </ion-app>
 </template>
 
@@ -132,8 +142,10 @@ import {
     IonMenuToggle,
     IonRouterOutlet,
     IonIcon,
+    IonToast,
+    useIonRouter,
 } from "@ionic/vue";
-import { computed } from "vue";
+import { computed, onMounted, ref } from "vue";
 import { useRoute, useRouter } from "vue-router";
 import { useAuth } from "@/components/useAuth";
 import {
@@ -145,9 +157,13 @@ import {
     logOutOutline,
     printOutline,
 } from "ionicons/icons";
+import { StatusBar, Style } from "@capacitor/status-bar";
+import { App as CapApp } from "@capacitor/app";
+import { Capacitor } from "@capacitor/core";
 
 const route = useRoute();
 const router = useRouter();
+const ion = useIonRouter();
 const { user, logout } = useAuth();
 
 const onLogin = computed(() => route.path === "/login");
@@ -172,9 +188,61 @@ async function doLogout() {
     await logout();
     router.replace("/login");
 }
+
+/** Double-back to exit (on Dashboard). */
+const backToastOpen = ref(false);
+const backToastMsg = ref("Press back again to exit");
+let lastBack = 0;
+
+onMounted(async () => {
+    // Status bar: safe + pink
+    if (Capacitor.getPlatform() !== "web") {
+        try {
+            await StatusBar.setOverlaysWebView({ overlay: false }); // keep content below status bar
+            await StatusBar.setBackgroundColor({ color: "#ff3d81" }); // pink
+            await StatusBar.setStyle({ style: Style.Light }); // light text/icons on pink
+        } catch {
+            /* noop */
+        }
+    }
+
+    // Android hardware back handling
+    CapApp.addListener("backButton", () => {
+        const current = router.currentRoute.value;
+        const isRootPage = !!current.meta?.root;
+
+        // If we can go back and we're not on a root page, pop (e.g., /items/create -> /items)
+        if (ion.canGoBack() && !isRootPage) {
+            ion.back();
+            return;
+        }
+
+        // If not on dashboard (and not on login), go to dashboard
+        if (current.path !== "/dashboard" && current.path !== "/login") {
+            router.replace("/dashboard");
+            return;
+        }
+
+        // On dashboard/login: double-back to exit
+        const now = Date.now();
+        if (now - lastBack < 1500) {
+            CapApp.exitApp();
+            return;
+        }
+        lastBack = now;
+        backToastOpen.value = true;
+    });
+});
 </script>
 
 <style scoped>
+/* Pink toolbar (used on the menu header) */
+.pink-toolbar {
+    --background: #ff3d81;
+    --color: #ffffff;
+}
+
+/* Side menu user card styling */
 .user-card {
     display: flex;
     gap: 12px;
@@ -190,6 +258,7 @@ async function doLogout() {
     place-items: center;
     background: linear-gradient(135deg, #ff3d81, #6c5ce7);
     font-weight: 800;
+    color: #fff;
 }
 .user-card .meta .name {
     font-weight: 700;
@@ -198,6 +267,8 @@ async function doLogout() {
     font-size: 0.85rem;
     opacity: 0.7;
 }
+
+/* Highlight active menu item */
 ion-item[router-link][aria-current="page"] {
     --background: rgba(255, 255, 255, 0.06);
 }

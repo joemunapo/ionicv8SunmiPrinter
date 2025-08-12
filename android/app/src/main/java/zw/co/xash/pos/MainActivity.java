@@ -1,4 +1,4 @@
-package io.ionic.starter;
+package zw.co.xash.pos;
 
 import com.getcapacitor.BridgeActivity;
 
