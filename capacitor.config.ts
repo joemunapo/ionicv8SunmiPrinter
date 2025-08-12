@@ -1,9 +1,12 @@
-import type { CapacitorConfig } from '@capacitor/cli';
+import type { CapacitorConfig } from "@capacitor/cli";
 
 const config: CapacitorConfig = {
-  appId: 'io.ionic.starter',
-  appName: 'xash-pos',
-  webDir: 'dist'
+  appId: "zw.co.xash.pos",
+  appName: "Xash POS",
+  webDir: "dist",
+  plugins: {
+    SunmiPrinter: { bindOnLoad: true },
+  },
 };
 
 export default config;

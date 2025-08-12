@@ -1,56 +1,172 @@
 <template>
-  <ion-page>
-    <ion-header translucent>
-      <ion-toolbar>
-        <ion-title>Xash POS</ion-title>
-      </ion-toolbar>
-    </ion-header>
+    <ion-page>
+        <ion-header translucent>
+            <ion-toolbar>
+                <ion-buttons slot="start">
+                    <ion-menu-button />
+                </ion-buttons>
+                <ion-title>Dashboard</ion-title>
+            </ion-toolbar>
+        </ion-header>
 
-    <ion-content class="ion-padding">
-      <div class="grid">
-        <ion-card>
-          <ion-card-header><ion-card-title>Total Items</ion-card-title></ion-card-header>
-          <ion-card-content class="kpi">{{ totalCount }}</ion-card-content>
-        </ion-card>
-        <ion-card>
-          <ion-card-header><ion-card-title>Total Quantity</ion-card-title></ion-card-header>
-          <ion-card-content class="kpi">{{ totalQty }}</ion-card-content>
-        </ion-card>
-        <ion-card>
-          <ion-card-header><ion-card-title>Inventory Value</ion-card-title></ion-card-header>
-          <ion-card-content class="kpi">${{ totalValue.toFixed(2) }}</ion-card-content>
-        </ion-card>
-      </div>
+        <ion-content class="ion-padding" fullscreen>
+            <ion-refresher slot="fixed" @ionRefresh="doRefresh">
+                <ion-refresher-content />
+            </ion-refresher>
 
-      <ion-list inset class="ion-margin-top">
-        <ion-list-header>Latest</ion-list-header>
-        <ion-item v-for="i in latest" :key="i.id">
-          <ion-label>
-            <h2>{{ i.name }}</h2>
-            <p>{{ new Date(i.createdAt).toLocaleString() }}</p>
-          </ion-label>
-          <ion-badge slot="end">${{ (i.qty * i.price).toFixed(2) }}</ion-badge>
-        </ion-item>
-      </ion-list>
-    </ion-content>
-  </ion-page>
+            <div class="kpis">
+                <ion-card>
+                    <ion-card-header
+                        ><ion-card-subtitle
+                            >Gross Sales (This Month)</ion-card-subtitle
+                        ></ion-card-header
+                    >
+                    <ion-card-content
+                        ><div class="kpi">
+                            {{ money(stats?.gross_sales) }}
+                        </div></ion-card-content
+                    >
+                </ion-card>
+
+                <ion-card>
+                    <ion-card-header
+                        ><ion-card-subtitle
+                            >Total Profit (This Month)</ion-card-subtitle
+                        ></ion-card-header
+                    >
+                    <ion-card-content
+                        ><div class="kpi">
+                            {{ money(stats?.total_profit) }}
+                        </div></ion-card-content
+                    >
+                </ion-card>
+
+                <ion-card>
+                    <ion-card-header
+                        ><ion-card-subtitle
+                            >Total Sales (This Month)</ion-card-subtitle
+                        ></ion-card-header
+                    >
+                    <ion-card-content
+                        ><div class="kpi">
+                            {{ stats?.sales_count ?? 0 }}
+                        </div></ion-card-content
+                    >
+                </ion-card>
+
+                <ion-card>
+                    <ion-card-header
+                        ><ion-card-subtitle
+                            >Items Low on Stock</ion-card-subtitle
+                        ></ion-card-header
+                    >
+                    <ion-card-content
+                        ><div class="kpi">
+                            {{ stats?.low_stock_items ?? 0 }}
+                        </div></ion-card-content
+                    >
+                </ion-card>
+            </div>
+
+            <div class="grid">
+                <ion-card>
+                    <ion-card-header
+                        ><ion-card-title
+                            >Sales & Profit (Last 30 Days)</ion-card-title
+                        ></ion-card-header
+                    >
+                    <ion-card-content>
+                        <line-chart
+                            v-if="salesChart"
+                            :labels="salesChart.labels"
+                            :datasets="salesChart.datasets"
+                        />
+                        <ion-skeleton-text
+                            v-else
+                            animated
+                            style="height: 260px"
+                        />
+                    </ion-card-content>
+                </ion-card>
+
+                <ion-card>
+                    <ion-card-header
+                        ><ion-card-title
+                            >Top 5 Best-Selling Items (Last 30
+                            Days)</ion-card-title
+                        ></ion-card-header
+                    >
+                    <ion-card-content>
+                        <bar-chart
+                            v-if="bestSelling.length"
+                            :labels="bestSelling.map((i) => i.item_name)"
+                            :data="bestSelling.map((i) => i.total_quantity)"
+                            label="Quantity Sold"
+                        />
+                        <ion-skeleton-text
+                            v-else
+                            animated
+                            style="height: 260px"
+                        />
+                    </ion-card-content>
+                </ion-card>
+            </div>
+        </ion-content>
+    </ion-page>
 </template>
 
 <script setup lang="ts">
 import {
-  IonPage, IonHeader, IonToolbar, IonTitle, IonContent,
-  IonCard, IonCardHeader, IonCardTitle, IonCardContent,
-  IonList, IonListHeader, IonItem, IonLabel, IonBadge
-} from '@ionic/vue';
-import { computed, onMounted } from 'vue';
-import { useItems } from '../composables/useItems';
+    IonPage,
+    IonHeader,
+    IonToolbar,
+    IonTitle,
+    IonContent,
+    IonCard,
+    IonCardHeader,
+    IonCardSubtitle,
+    IonCardContent,
+    IonCardTitle,
+    IonRefresher,
+    IonRefresherContent,
+    IonSkeletonText,
+} from "@ionic/vue";
+import LineChart from "@/components/charts/LineChart.vue";
+import BarChart from "@/components/charts/BarChart.vue";
+import { onMounted, computed } from "vue";
+import { useReports } from "@/components/useReports";
 
-const { STATE, all, totalCount, totalQty, totalValue } = useItems();
-onMounted(all);
-const latest = computed(() => STATE.items.slice(0, 5));
+const { fetchAll, stats, salesChart, bestSelling } = useReports();
+const money = (v?: number | null) =>
+    (v ?? 0).toLocaleString(undefined, {
+        minimumFractionDigits: 2,
+        maximumFractionDigits: 2,
+    });
+onMounted(() => fetchAll(true));
+
+async function doRefresh(ev: CustomEvent) {
+    await fetchAll(true);
+    // @ts-ignore
+    ev.target.complete();
+}
+
+const hasData = computed(() => !!stats);
 </script>
 
 <style scoped>
-.grid { display:grid; gap:12px; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); }
-.kpi { font-size:2rem; font-weight:700; text-align:center; }
+.kpis {
+    display: grid;
+    gap: 12px;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    margin-bottom: 12px;
+}
+.kpi {
+    font-size: 1.8rem;
+    font-weight: 800;
+}
+.grid {
+    display: grid;
+    gap: 12px;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+}
 </style>
